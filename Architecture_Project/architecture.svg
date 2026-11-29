@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1300" width="1800" height="1300" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<title>Task Manager - DevOps web stack architecture</title>
+<desc>Browser to Nginx proxy, frontend, two backend replicas and PostgreSQL on Docker networks, with Prometheus, Grafana, cAdvisor, node-exporter and postgres-exporter for monitoring.</desc>
+<defs><marker id="mFlow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="mScrape" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs>
+<rect x="0" y="0" width="1800" height="1300" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="60" y="60" font-size="36" font-weight="700" fill="#1F2937" text-anchor="start">Task Manager — DevOps Web Stack</text>
+<text x="60" y="92" font-size="16" font-weight="400" fill="#6B7280" text-anchor="start">Containerized 3-tier web app · high-availability load balancing · full-stack monitoring · Docker Compose on AWS EC2</text>
+<rect x="1180" y="22" width="580" height="90" rx="10" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/>
+<path d="M1200,50 H1250" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#mFlow)"/>
+<text x="1262" y="55" font-size="13" font-weight="400" fill="#334155" text-anchor="start">Request / data flow</text>
+<path d="M1200,84 H1250" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#mScrape)"/>
+<text x="1262" y="89" font-size="13" font-weight="400" fill="#334155" text-anchor="start">Metrics (Prometheus pulls every 10 s)</text>
+<text x="1550" y="44" font-size="12" font-weight="700" fill="#1F2937" text-anchor="start">Dots = Docker networks</text>
+<circle cx="1558" cy="56" r="5.5" fill="#2563EB"/>
+<text x="1572" y="60" font-size="12" font-weight="400" fill="#334155" text-anchor="start">edge-net</text>
+<circle cx="1558" cy="73" r="5.5" fill="#16A34A"/>
+<text x="1572" y="77" font-size="12" font-weight="400" fill="#334155" text-anchor="start">db-net (internal)</text>
+<circle cx="1558" cy="90" r="5.5" fill="#D97706"/>
+<text x="1572" y="94" font-size="12" font-weight="400" fill="#334155" text-anchor="start">monitoring-net</text>
+<rect x="240" y="130" width="1260" height="870" rx="18" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" stroke-dasharray="10 6"/>
+<text x="264" y="160" font-size="15" font-weight="600" fill="#475569" text-anchor="start">AWS EC2 · Ubuntu · Docker Engine + Docker Compose (single host)</text>
+<rect x="265" y="180" width="755" height="415" rx="16" fill="#DBEAFE" fill-opacity="0.6" stroke="#93C5FD" stroke-width="1.5"/>
+<text x="285" y="206" font-size="14" font-weight="700" fill="#2563EB" text-anchor="start">edge-net</text>
+<rect x="690" y="335" width="780" height="260" rx="16" fill="#DCFCE7" fill-opacity="0.65" stroke="#86EFAC" stroke-width="1.5"/>
+<text x="1450" y="360" font-size="14" font-weight="700" fill="#15803D" text-anchor="end">db-net · internal: true (no outside access)</text>
+<rect x="265" y="625" width="1215" height="355" rx="16" fill="#FEF3C7" fill-opacity="0.7" stroke="#FCD34D" stroke-width="1.5"/>
+<text x="285" y="652" font-size="14" font-weight="700" fill="#B45309" text-anchor="start">monitoring-net</text>
+<rect x="30" y="330" width="170" height="130" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+<text x="115" y="378" font-size="16" font-weight="700" fill="#1F2937" text-anchor="middle">User / Browser</text>
+<text x="115" y="400" font-size="12.5" font-weight="400" fill="#6B7280" text-anchor="middle">Task Manager web UI</text>
+<text x="115" y="420" font-size="12.5" font-weight="400" fill="#6B7280" text-anchor="middle">add · list tasks</text>
+<rect x="1580" y="832" width="190" height="130" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+<text x="1675" y="880" font-size="16" font-weight="700" fill="#1F2937" text-anchor="middle">DevOps / Admin</text>
+<text x="1675" y="902" font-size="12.5" font-weight="400" fill="#6B7280" text-anchor="middle">dashboards · alerts</text>
+<text x="1675" y="922" font-size="12.5" font-weight="400" fill="#6B7280" text-anchor="middle">queries &amp; health</text>
+<rect x="290" y="330" width="230" height="130" rx="12" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>
+<text x="306" y="360" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Nginx Proxy</text>
+<text x="306" y="380" font-size="13" font-weight="400" fill="#334155" text-anchor="start">Reverse proxy + load balancer</text>
+<text x="306" y="398" font-size="13" font-weight="400" fill="#334155" text-anchor="start">nginx:alpine</text>
+<rect x="306" y="428" width="68" height="20" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+<text x="340.0" y="442" font-size="11.5" font-weight="600" fill="#2563EB" text-anchor="middle">:8080→80</text>
+<rect x="380" y="428" width="100" height="20" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+<text x="430.0" y="442" font-size="11.5" font-weight="600" fill="#2563EB" text-anchor="middle">/nginx-health</text>
+<circle cx="504" cy="352" r="5.5" fill="#2563EB" stroke="#fff" stroke-width="1.5"/>
+<rect x="720" y="200" width="260" height="110" rx="12" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>
+<text x="736" y="230" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Frontend</text>
+<text x="736" y="250" font-size="13" font-weight="400" fill="#334155" text-anchor="start">Static HTML · CSS · JS</text>
+<text x="736" y="268" font-size="13" font-weight="400" fill="#334155" text-anchor="start">nginx:alpine · SPA fallback</text>
+<circle cx="964" cy="222" r="5.5" fill="#2563EB" stroke="#fff" stroke-width="1.5"/>
+<rect x="720" y="345" width="260" height="240" rx="12" fill="#fff" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="736" y="375" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Backend API × 2</text>
+<text x="736" y="395" font-size="12.5" font-weight="400" fill="#6B7280" text-anchor="start">Node.js 22 · Express 5 · pg pool (5)</text>
+<circle cx="964" cy="367" r="5.5" fill="#2563EB" stroke="#fff" stroke-width="1.5"/>
+<circle cx="949" cy="367" r="5.5" fill="#16A34A" stroke="#fff" stroke-width="1.5"/>
+<circle cx="934" cy="367" r="5.5" fill="#D97706" stroke="#fff" stroke-width="1.5"/>
+<rect x="738" y="408" width="224" height="40" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+<text x="850" y="433" font-size="13" font-weight="600" fill="#5B21B6" text-anchor="middle">replica 1 · :3000</text>
+<rect x="738" y="456" width="224" height="40" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+<text x="850" y="481" font-size="13" font-weight="600" fill="#5B21B6" text-anchor="middle">replica 2 · :3000</text>
+<text x="736" y="524" font-size="12.5" font-weight="600" fill="#334155" text-anchor="start">GET · POST  /api/tasks</text>
+<text x="736" y="542" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">/health   /ready   /metrics</text>
+<text x="736" y="562" font-size="12" font-weight="400" fill="#6B7280" text-anchor="start">prom-client custom metrics</text>
+<text x="736" y="577" font-size="12" font-weight="400" fill="#6B7280" text-anchor="start">graceful shutdown (SIGTERM)</text>
+<rect x="1110" y="395" width="240" height="140" rx="12" fill="#fff" stroke="#16A34A" stroke-width="2.5"/>
+<text x="1126" y="425" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">PostgreSQL 17</text>
+<text x="1126" y="445" font-size="13" font-weight="400" fill="#334155" text-anchor="start">postgres:17-alpine</text>
+<text x="1126" y="463" font-size="13" font-weight="400" fill="#334155" text-anchor="start">tasks table auto-created</text>
+<rect x="1126" y="503" width="131" height="20" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1"/>
+<text x="1191.5" y="517" font-size="11.5" font-weight="600" fill="#16A34A" text-anchor="middle">vol: postgres_data</text>
+<circle cx="1334" cy="417" r="5.5" fill="#16A34A" stroke="#fff" stroke-width="1.5"/>
+<path d="M200,395 H290" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#mFlow)"/>
+<rect x="209.5" y="372.5" width="71.0" height="18.5" rx="4" fill="#fff" fill-opacity="0.88" stroke="none" stroke-width="1.5"/>
+<text x="245" y="384" font-size="11.5" font-weight="500" fill="#334155" text-anchor="middle">HTTP :8080</text>
+<path d="M520,365 H620 V255 H720" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#mFlow)"/>
+<rect x="534.5" y="345.5" width="71.0" height="18.5" rx="4" fill="#fff" fill-opacity="0.88" stroke="none" stroke-width="1.5"/>
+<text x="570" y="357" font-size="11.5" font-weight="500" fill="#334155" text-anchor="middle">location /</text>
+<path d="M520,425 H620 V470 H720" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#mFlow)"/>
+<rect x="522.3" y="406.5" width="95.39999999999999" height="18.5" rx="4" fill="#fff" fill-opacity="0.88" stroke="none" stroke-width="1.5"/>
+<text x="570" y="418" font-size="11.5" font-weight="500" fill="#334155" text-anchor="middle">location /api/</text>
+<text x="570" y="446" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">round-robin</text>
+<text x="570" y="460" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">+ failover</text>
+<path d="M980,465 H1110" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#mFlow)"/>
+<rect x="1012.55" y="443.5" width="64.9" height="18.5" rx="4" fill="#fff" fill-opacity="0.88" stroke="none" stroke-width="1.5"/>
+<text x="1045" y="455" font-size="11.5" font-weight="500" fill="#334155" text-anchor="middle">SQL :5432</text>
+<text x="1045" y="484" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">pool max 5</text>
+<rect x="300" y="675" width="200" height="90" rx="12" fill="#fff" stroke="#D97706" stroke-width="2.5"/>
+<text x="316" y="705" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">node-exporter</text>
+<text x="316" y="725" font-size="13" font-weight="400" fill="#334155" text-anchor="start">Host CPU · RAM · disk</text>
+<text x="316" y="743" font-size="13" font-weight="400" fill="#334155" text-anchor="start">load average</text>
+<circle cx="484" cy="697" r="5.5" fill="#D97706" stroke="#fff" stroke-width="1.5"/>
+<rect x="530" y="675" width="200" height="90" rx="12" fill="#fff" stroke="#D97706" stroke-width="2.5"/>
+<text x="546" y="705" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">cAdvisor</text>
+<text x="546" y="725" font-size="13" font-weight="400" fill="#334155" text-anchor="start">Per-container CPU · RAM</text>
+<text x="546" y="743" font-size="13" font-weight="400" fill="#334155" text-anchor="start">network · disk I/O</text>
+<circle cx="714" cy="697" r="5.5" fill="#D97706" stroke="#fff" stroke-width="1.5"/>
+<rect x="1110" y="675" width="240" height="90" rx="12" fill="#fff" stroke="#D97706" stroke-width="2.5"/>
+<text x="1126" y="705" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">postgres-exporter</text>
+<text x="1126" y="725" font-size="13" font-weight="400" fill="#334155" text-anchor="start">connections · transactions</text>
+<text x="1126" y="743" font-size="13" font-weight="400" fill="#334155" text-anchor="start">cache hit ratio</text>
+<circle cx="1334" cy="697" r="5.5" fill="#16A34A" stroke="#fff" stroke-width="1.5"/>
+<circle cx="1319" cy="697" r="5.5" fill="#D97706" stroke="#fff" stroke-width="1.5"/>
+<rect x="640" y="830" width="360" height="135" rx="12" fill="#fff" stroke="#E6522C" stroke-width="2.5"/>
+<text x="656" y="860" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Prometheus 2.53</text>
+<text x="656" y="880" font-size="13" font-weight="400" fill="#334155" text-anchor="start">5 scrape jobs · every 10 s</text>
+<text x="656" y="898" font-size="13" font-weight="400" fill="#334155" text-anchor="start">13 alert rules · TSDB storage</text>
+<rect x="656" y="933" width="68" height="20" rx="10" fill="#FFEDD5" stroke="#C2410C" stroke-width="1"/>
+<text x="690.0" y="947" font-size="11.5" font-weight="600" fill="#C2410C" text-anchor="middle">UI :9090</text>
+<rect x="730" y="933" width="144" height="20" rx="10" fill="#FFEDD5" stroke="#C2410C" stroke-width="1"/>
+<text x="802.0" y="947" font-size="11.5" font-weight="600" fill="#C2410C" text-anchor="middle">vol: prometheus_data</text>
+<circle cx="984" cy="852" r="5.5" fill="#D97706" stroke="#fff" stroke-width="1.5"/>
+<rect x="1160" y="830" width="300" height="135" rx="12" fill="#fff" stroke="#F2A100" stroke-width="2.5"/>
+<text x="1176" y="860" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Grafana 11.1</text>
+<text x="1176" y="880" font-size="13" font-weight="400" fill="#334155" text-anchor="start">Provisioned data source + 3 dashboards</text>
+<text x="1176" y="898" font-size="13" font-weight="400" fill="#334155" text-anchor="start">Overview · Backend API · Containers</text>
+<rect x="1176" y="933" width="68" height="20" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
+<text x="1210.0" y="947" font-size="11.5" font-weight="600" fill="#B45309" text-anchor="middle">UI :3000</text>
+<rect x="1250" y="933" width="125" height="20" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
+<text x="1312.5" y="947" font-size="11.5" font-weight="600" fill="#B45309" text-anchor="middle">vol: grafana_data</text>
+<circle cx="1444" cy="852" r="5.5" fill="#D97706" stroke="#fff" stroke-width="1.5"/>
+<path d="M850,585 V828" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#mScrape)"/>
+<text x="862" y="690" font-size="12" font-weight="600" fill="#B45309" text-anchor="start">scrape /metrics</text>
+<text x="862" y="706" font-size="11.5" font-weight="400" fill="#B45309" text-anchor="start">dns_sd finds every replica</text>
+<path d="M1230,675 V537" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#mScrape)"/>
+<text x="1242" y="660" font-size="12" font-weight="600" fill="#B45309" text-anchor="start">pg_stat_* queries</text>
+<path d="M400,765 V800 H700 V828" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#mScrape)"/>
+<path d="M630,765 V800" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="7 5"/>
+<path d="M1230,765 V800 H950 V828" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#mScrape)"/>
+<rect x="441.8" y="810.5" width="156.39999999999998" height="18.5" rx="4" fill="#fff" fill-opacity="0.88" stroke="none" stroke-width="1.5"/>
+<text x="520" y="822" font-size="11.5" font-weight="600" fill="#B45309" text-anchor="middle">pull /metrics every 10 s</text>
+<path d="M1000,897 H1160" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#mFlow)"/>
+<rect x="1041.45" y="876.5" width="77.1" height="18.5" rx="4" fill="#fff" fill-opacity="0.88" stroke="none" stroke-width="1.5"/>
+<text x="1080" y="888" font-size="11.5" font-weight="500" fill="#334155" text-anchor="middle">data source</text>
+<path d="M1580,897 H1460" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#mFlow)"/>
+<rect x="1484.5" y="875.5" width="71.0" height="18.5" rx="4" fill="#fff" fill-opacity="0.88" stroke="none" stroke-width="1.5"/>
+<text x="1520" y="887" font-size="11.5" font-weight="500" fill="#334155" text-anchor="middle">HTTP :3000</text>
+<rect x="40" y="1030" width="415" height="235" rx="14" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/>
+<rect x="40" y="1030" width="6" height="235" rx="3" fill="#2563EB" stroke="none" stroke-width="1.5"/>
+<text x="64" y="1064" font-size="17" font-weight="700" fill="#2563EB" text-anchor="start">High availability</text>
+<circle cx="70" cy="1090" r="3" fill="#2563EB"/>
+<text x="84" y="1094" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">2 backend replicas (deploy.replicas: 2)</text>
+<circle cx="70" cy="1118" r="3" fill="#2563EB"/>
+<text x="84" y="1122" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Round-robin balancing across replicas</text>
+<circle cx="70" cy="1146" r="3" fill="#2563EB"/>
+<text x="84" y="1150" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Failover on 502 / 503 / 504 (next upstream)</text>
+<circle cx="70" cy="1174" r="3" fill="#2563EB"/>
+<text x="84" y="1178" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Health check on every service</text>
+<circle cx="70" cy="1202" r="3" fill="#2563EB"/>
+<text x="84" y="1206" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">depends_on: service_healthy start order</text>
+<circle cx="70" cy="1230" r="3" fill="#2563EB"/>
+<text x="84" y="1234" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Restart policies (always / unless-stopped)</text>
+<rect x="475" y="1030" width="415" height="235" rx="14" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/>
+<rect x="475" y="1030" width="6" height="235" rx="3" fill="#16A34A" stroke="none" stroke-width="1.5"/>
+<text x="499" y="1064" font-size="17" font-weight="700" fill="#16A34A" text-anchor="start">Isolation &amp; security</text>
+<circle cx="505" cy="1090" r="3" fill="#16A34A"/>
+<text x="519" y="1094" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">3 Docker networks: edge, db, monitoring</text>
+<circle cx="505" cy="1118" r="3" fill="#16A34A"/>
+<text x="519" y="1122" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">db-net is internal: DB unreachable from outside</text>
+<circle cx="505" cy="1146" r="3" fill="#16A34A"/>
+<text x="519" y="1150" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Only 3 ports published: 8080, 3000, 9090</text>
+<circle cx="505" cy="1174" r="3" fill="#16A34A"/>
+<text x="519" y="1178" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Secrets kept in .env (git-ignored)</text>
+<circle cx="505" cy="1202" r="3" fill="#16A34A"/>
+<text x="519" y="1206" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">CPU / memory limits per container</text>
+<circle cx="505" cy="1230" r="3" fill="#16A34A"/>
+<text x="519" y="1234" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">API input validation + 10 kb body limit</text>
+<rect x="910" y="1030" width="415" height="235" rx="14" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/>
+<rect x="910" y="1030" width="6" height="235" rx="3" fill="#D97706" stroke="none" stroke-width="1.5"/>
+<text x="934" y="1064" font-size="17" font-weight="700" fill="#D97706" text-anchor="start">Observability</text>
+<circle cx="940" cy="1090" r="3" fill="#D97706"/>
+<text x="954" y="1094" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">API metrics: requests, 4xx / 5xx errors, latency</text>
+<circle cx="940" cy="1118" r="3" fill="#D97706"/>
+<text x="954" y="1122" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">DB metrics: query time + PostgreSQL stats</text>
+<circle cx="940" cy="1146" r="3" fill="#D97706"/>
+<text x="954" y="1150" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Container + host metrics (cAdvisor, node-exporter)</text>
+<circle cx="940" cy="1174" r="3" fill="#D97706"/>
+<text x="954" y="1178" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">13 alert rules: availability, API, DB, resources</text>
+<circle cx="940" cy="1202" r="3" fill="#D97706"/>
+<text x="954" y="1206" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Grafana dashboards as code (provisioning)</text>
+<circle cx="940" cy="1230" r="3" fill="#D97706"/>
+<text x="954" y="1234" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Metrics scraped every 10 seconds</text>
+<rect x="1345" y="1030" width="415" height="235" rx="14" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/>
+<rect x="1345" y="1030" width="6" height="235" rx="3" fill="#7C3AED" stroke="none" stroke-width="1.5"/>
+<text x="1369" y="1064" font-size="17" font-weight="700" fill="#7C3AED" text-anchor="start">Operations</text>
+<circle cx="1375" cy="1090" r="3" fill="#7C3AED"/>
+<text x="1389" y="1094" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Whole stack in one Docker Compose file</text>
+<circle cx="1375" cy="1118" r="3" fill="#7C3AED"/>
+<text x="1389" y="1122" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Persistent volumes: postgres, prometheus, grafana</text>
+<circle cx="1375" cy="1146" r="3" fill="#7C3AED"/>
+<text x="1389" y="1150" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Log rotation (json-file, max-size / max-file)</text>
+<circle cx="1375" cy="1174" r="3" fill="#7C3AED"/>
+<text x="1389" y="1178" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Graceful shutdown: close server, then DB pool</text>
+<circle cx="1375" cy="1202" r="3" fill="#7C3AED"/>
+<text x="1389" y="1206" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">DB schema created automatically at startup</text>
+<circle cx="1375" cy="1230" r="3" fill="#7C3AED"/>
+<text x="1389" y="1234" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Lightweight Alpine-based images</text>
+</svg>
