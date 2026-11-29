@@ -61,7 +61,7 @@ services:
   # ==========================================
   frontend:
     build:
-      context: ./frontend
+      context: ./Front-End
     container_name: taskmanager_frontend
     expose:
       - "80"
@@ -93,7 +93,7 @@ services:
   # ==========================================
   backend:
     build:
-      context: ./backend
+      context: ./Back-End
     environment:
       PORT: "3000"
       DB_HOST: db
@@ -198,7 +198,7 @@ services:
     logging:
       driver: "none"
 
-cadvisor:
+  cadvisor:
     image: ghcr.io/google/cadvisor:v0.60.5
     container_name: taskmanager_cadvisor
     privileged: true
@@ -234,7 +234,7 @@ cadvisor:
         max-size: "5m"
         max-file: "2"
 
-prometheus:
+  prometheus:
     image: prom/prometheus:v2.53.0
     container_name: taskmanager_prometheus
     volumes:
@@ -267,7 +267,7 @@ prometheus:
         max-size: "10m"
         max-file: "3"
 
-grafana:
+  grafana:
     image: grafana/grafana:11.1.0
     container_name: taskmanager_grafana
     ports:
