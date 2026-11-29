@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 10s # سحب البيانات كل 10 ثوانٍ لدقة المراقبة أثناء الاختبار
+  evaluation_interval: 10s
+
+scrape_configs:
+  # 1. مراقبة Prometheus لنفسه
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # 2. مراقبة استهلاك موارد وحالة جميع الحاويات (CPU, RAM, Network, Disk, Container State)
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']
+
+  # 3. مراقبة عدد الطلبات، الأخطاء، وأداء الـ API (من كود server.js)
+  # استخدام dns_sd_configs يكتشف تلقائياً كل الـ Replicas الخاصة بالـ backend
+  - job_name: 'backend-api'
+    dns_sd_configs:
+      - names:
+          - 'backend'
+        type: 'A'
+        port: 3000
+
+  # 4. مراقبة أداء قاعدة البيانات PostgreSQL (الاتصالات، الاستعلامات، الكاش)
+  - job_name: 'postgres-db'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
